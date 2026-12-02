@@ -849,6 +849,467 @@ window.AZEDU.COURSES = [
         ]
       }
     ]
+  },
+  {
+    id: "german",
+    speechLang: "de-DE",
+    flag: "🇩🇪",
+    code: "DE",
+    name: { uz: "Nemis tili", ru: "Немецкий язык", en: "German" },
+    description: {
+      uz: "A1 dan B2 gacha: kundalik muloqot, artikllar, bog'lovchilar va idiomalar",
+      ru: "От A1 до B2: повседневное общение, артикли, союзы и идиомы",
+      en: "A1 to B2: everyday German, word order, connectors, and idioms"
+    },
+    units: [
+      {
+        id: "de-u1",
+        level: "A1",
+        title: { uz: "Salomlashish va asoslar", ru: "Приветствия и основы", en: "Greetings & Basics" },
+        lessons: [
+          {
+            id: "de-u1-l1",
+            title: { uz: "Salom va xayr", ru: "Привет и пока", en: "Hello & Goodbye" },
+            xpReward: 20,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Guten Morgen, wie geht es Ihnen?",
+                prompt: {
+                  uz: "«Guten Morgen» qanday ma'noni anglatadi?",
+                  ru: "Что означает «Guten Morgen»?",
+                  en: "What does «Guten Morgen» mean?"
+                },
+                options: [
+                  { uz: "Xayrli tong", ru: "Доброе утро", en: "Good morning" },
+                  { uz: "Xayrli tun", ru: "Спокойной ночи", en: "Good night" },
+                  { uz: "Katta rahmat", ru: "Большое спасибо", en: "Thank you very much" },
+                  { uz: "Kechirasiz", ru: "Извините", en: "Excuse me" }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Hallo", right: { uz: "Salom", ru: "Привет", en: "Hello" } },
+                  { left: "Danke", right: { uz: "Rahmat", ru: "Спасибо", en: "Thank you" } },
+                  { left: "Bitte", right: { uz: "Iltimos / Arzimaydi", ru: "Пожалуйста", en: "Please / You're welcome" } },
+                  { left: "Tschüss", right: { uz: "Xayr", ru: "Пока", en: "Bye" } }
+                ]
+              },
+              {
+                type: "builder",
+                speak: "Ich lerne Deutsch",
+                prompt: {
+                  uz: "«Men nemis tilini o'rganyapman» gapini tuzing:",
+                  ru: "Составьте фразу «Я учу немецкий»:",
+                  en: "Build «I am learning German»:"
+                },
+                words: ["Ich", "lerne", "Deutsch", "du", "spreche"],
+                answer: ["Ich", "lerne", "Deutsch"]
+              },
+              {
+                type: "input",
+                speak: "Auf Wiedersehen",
+                prompt: {
+                  uz: "«Katta rahmat» (Vielen ...) so'zini nemischa yakunlang:",
+                  ru: "Закончите фразу «Большое спасибо» (Vielen ...):",
+                  en: "Complete «Thank you very much» (Vielen ...):"
+                },
+                accepted: ["dank"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "de-u3",
+        level: "B1",
+        title: { uz: "Bog'lovchilar va so'z tartibi", ru: "Союзы и порядок слов", en: "Connectors & Word Order" },
+        lessons: [
+          {
+            id: "de-u3-l1",
+            title: { uz: "Sabab va shart (weil, obwohl)", ru: "Причина и уступка (weil, obwohl)", en: "Subordinate Clauses" },
+            xpReward: 40,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Ich bleibe zu Hause, weil es regnet.",
+                prompt: {
+                  uz: "«weil» bog'lovchisi bilan fe'l qayerda turadi?",
+                  ru: "Выберите верный порядок слов с союзом «weil»:",
+                  en: "Choose the correct word order with «weil»:"
+                },
+                options: [
+                  { uz: "Ich bleibe zu Hause, weil es regnet.", ru: "Ich bleibe zu Hause, weil es regnet.", en: "Ich bleibe zu Hause, weil es regnet." },
+                  { uz: "Ich bleibe zu Hause, weil regnet es.", ru: "Ich bleibe zu Hause, weil regnet es.", en: "Ich bleibe zu Hause, weil regnet es." },
+                  { uz: "Ich bleibe zu Hause, weil es ist regnet.", ru: "Ich bleibe zu Hause, weil es ist regnet.", en: "Ich bleibe zu Hause, weil es ist regnet." },
+                  { uz: "Weil ich bleibe zu Hause, es regnet.", ru: "Weil ich bleibe zu Hause, es regnet.", en: "Weil ich bleibe zu Hause, es regnet." }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Obwohl", right: { uz: "Garchi / ...ga qaramay", ru: "Хотя / Несмотря на", en: "Although" } },
+                  { left: "Deshalb", right: { uz: "Shuning uchun", ru: "Поэтому", en: "Therefore" } },
+                  { left: "Trotzdem", right: { uz: "Shunga qaramasdan", ru: "Тем не менее", en: "Nevertheless" } },
+                  { left: "Damit", right: { uz: "...ish uchun", ru: "Чтобы", en: "So that" } }
+                ]
+              },
+              {
+                type: "input",
+                speak: "Obwohl ich müde bin, arbeite ich weiter.",
+                prompt: {
+                  uz: "Bo'sh joyni to'ldiring: «___ ich müde bin, arbeite ich weiter.» (Garchi charchagan bo'lsam ham)",
+                  ru: "Заполните пропуск: «___ ich müde bin, arbeite ich weiter.» (Хотя я устал)",
+                  en: "Fill in the blank: «___ ich müde bin, arbeite ich weiter.» (Although)"
+                },
+                accepted: ["obwohl"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "de-u4",
+        level: "B2",
+        title: { uz: "Konjunktiv II va idiomalar", ru: "Konjunktiv II и идиомы", en: "Subjunctive & Idioms" },
+        lessons: [
+          {
+            id: "de-u4-l1",
+            title: { uz: "Xushmuomala shart va iboralar", ru: "Вежливые формы и выражения", en: "Polite Conditionals & Idioms" },
+            xpReward: 50,
+            exercises: [
+              {
+                type: "builder",
+                speak: "Wenn ich Zeit hätte, würde ich reisen",
+                prompt: {
+                  uz: "«Agar vaqtim bo'lganida, sayohat qilar edim» gapini tuzing:",
+                  ru: "Составьте фразу «Если бы у меня было время, я бы путешествовал»:",
+                  en: "Build «If I had time, I would travel»:"
+                },
+                words: ["Wenn", "ich", "Zeit", "hätte,", "würde", "ich", "reisen", "habe"],
+                answer: ["Wenn", "ich", "Zeit", "hätte,", "würde", "ich", "reisen"]
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Daumen drücken", right: { uz: "Omad tilamoq", ru: "Держать кулаки / желать удачи", en: "Cross one's fingers" } },
+                  { left: "Auf den Punkt bringen", right: { uz: "Asosiy ma'noni qisqa aytmoq", ru: "Попасть в самую суть", en: "Get straight to the point" } },
+                  { left: "Bescheid wissen", right: { uz: "Xabardor bo'lmoq", ru: "Быть в курсе", en: "Be informed" } },
+                  { left: "In Kauf nehmen", right: { uz: "Tavakkal / qabul qilmoq", ru: "Примириться с чем-либо", en: "Accept a downside" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "french",
+    speechLang: "fr-FR",
+    flag: "🇫🇷",
+    code: "FR",
+    name: { uz: "Fransuz tili", ru: "Французский язык", en: "French" },
+    description: {
+      uz: "A1 dan B2 gacha: talaffuz, kundalik iboralar, zamonlar va idiomalar",
+      ru: "От A1 до B2: произношение, разговорные фразы, времена и идиомы",
+      en: "A1 to B2: pronunciation, daily phrases, tenses, and French idioms"
+    },
+    units: [
+      {
+        id: "fr-u1",
+        level: "A1",
+        title: { uz: "Salomlashish va asoslar", ru: "Приветствия и основы", en: "Greetings & Basics" },
+        lessons: [
+          {
+            id: "fr-u1-l1",
+            title: { uz: "Salom va rahmat", ru: "Привет и спасибо", en: "Hello & Thank You" },
+            xpReward: 20,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Bonjour, comment allez-vous ?",
+                prompt: {
+                  uz: "«Bonjour, comment allez-vous ?» qanday ma'noni anglatadi?",
+                  ru: "Что означает «Bonjour, comment allez-vous ?»?",
+                  en: "What does «Bonjour, comment allez-vous ?» mean?"
+                },
+                options: [
+                  { uz: "Salom, ahvollaringiz yaxshimi?", ru: "Здравствуйте, как ваши дела?", en: "Hello, how are you?" },
+                  { uz: "Xayr, ertaga ko'rishamiz", ru: "Пока, увидимся завтра", en: "Bye, see you tomorrow" },
+                  { uz: "Mening ismim Pol", ru: "Меня зовут Поль", en: "My name is Paul" },
+                  { uz: "Men tushunmadim", ru: "Я не понял", en: "I don't understand" }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Merci", right: { uz: "Rahmat", ru: "Спасибо", en: "Thank you" } },
+                  { left: "S'il vous plaît", right: { uz: "Iltimos", ru: "Пожалуйста", en: "Please" } },
+                  { left: "Au revoir", right: { uz: "Xayr", ru: "До свидания", en: "Goodbye" } },
+                  { left: "Excusez-moi", right: { uz: "Kechirasiz", ru: "Извините", en: "Excuse me" } }
+                ]
+              },
+              {
+                type: "builder",
+                speak: "Je parle un peu français",
+                prompt: {
+                  uz: "«Men biroz fransuzcha gapiraman» gapini tuzing:",
+                  ru: "Составьте фразу «Я немного говорю по-французски»:",
+                  en: "Build «I speak a little French»:"
+                },
+                words: ["Je", "parle", "un", "peu", "français", "très"],
+                answer: ["Je", "parle", "un", "peu", "français"]
+              },
+              {
+                type: "input",
+                speak: "Bonne nuit",
+                prompt: {
+                  uz: "«Xayrli tun» iborasini fransuzcha yozing (Bonne ...):",
+                  ru: "Закончите «Спокойной ночи» по-французски (Bonne ...):",
+                  en: "Complete «Good night» in French (Bonne ...):"
+                },
+                accepted: ["nuit"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "fr-u3",
+        level: "B1",
+        title: { uz: "O'tgan zamon va bog'lovchilar", ru: "Прошедшее время и связки", en: "Past Tense & Connectors" },
+        lessons: [
+          {
+            id: "fr-u3-l1",
+            title: { uz: "Passé Composé va sabab-natija", ru: "Passé Composé и связки", en: "Passé Composé & Linking" },
+            xpReward: 40,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Hier, nous sommes allés au musée.",
+                prompt: {
+                  uz: "«Kecha biz muzeyga bordik» — qaysi yordamchi fe'l (être/avoir) to'g'ri?",
+                  ru: "Выберите верную форму для «Вчера мы ходили в музей»:",
+                  en: "Choose the correct Passé Composé sentence:"
+                },
+                options: [
+                  { uz: "Hier, nous sommes allés au musée.", ru: "Hier, nous sommes allés au musée.", en: "Hier, nous sommes allés au musée." },
+                  { uz: "Hier, nous avons allés au musée.", ru: "Hier, nous avons allés au musée.", en: "Hier, nous avons allés au musée." },
+                  { uz: "Hier, nous sommes allé au musée.", ru: "Hier, nous sommes allé au musée.", en: "Hier, nous sommes allé au musée." },
+                  { uz: "Hier, nous allons au musée.", ru: "Hier, nous allons au musée.", en: "Hier, nous allons au musée." }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Bien que", right: { uz: "Garchi / ...ga qaramay", ru: "Хотя", en: "Although" } },
+                  { left: "Parce que", right: { uz: "Chunki", ru: "Потому что", en: "Because" } },
+                  { left: "Cependant", right: { uz: "Biroq / Shunga qaramay", ru: "Однако", en: "However" } },
+                  { left: "Afin de", right: { uz: "...ish maqsadida", ru: "Для того чтобы", en: "In order to" } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "fr-u4",
+        level: "B2",
+        title: { uz: "Subjonctif va fransuzcha idiomalar", ru: "Subjonctif и идиомы", en: "Subjunctive & Idioms" },
+        lessons: [
+          {
+            id: "fr-u4-l1",
+            title: { uz: "Il faut que + Subjonctif va iboralar", ru: "Il faut que + Subjonctif и выражения", en: "Subjunctive & Expressions" },
+            xpReward: 50,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Il faut que tu fasses attention.",
+                prompt: {
+                  uz: "«Il faut que tu ___ attention» (faire fe'lining Subjonctif shakli):",
+                  ru: "Выберите верную форму Subjonctif после «Il faut que tu»:",
+                  en: "Select the Subjunctive form of «faire»:"
+                },
+                options: [
+                  { uz: "fasses", ru: "fasses", en: "fasses" },
+                  { uz: "fais", ru: "fais", en: "fais" },
+                  { uz: "feras", ru: "feras", en: "feras" },
+                  { uz: "fait", ru: "fait", en: "fait" }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Avoir du pain sur la planche", right: { uz: "Ish boshdan oshib yotibdi", ru: "Работы непочатый край", en: "Have a lot on one's plate" } },
+                  { left: "Mettre les pieds dans le plat", right: { uz: "Noqulay gap aytib qo'ymoq", ru: "Попасть впросак", en: "Put one's foot in it" } },
+                  { left: "Coûter les yeux de la tête", right: { uz: "Juda qimmat turmoq", ru: "Стоить баснословно дорого", en: "Cost an arm and a leg" } },
+                  { left: "Tomber à pic", right: { uz: "Ayni vaqtida kelmoq", ru: "Быть очень кстати", en: "Arrive at the perfect moment" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "turkish",
+    speechLang: "tr-TR",
+    flag: "🇹🇷",
+    code: "TR",
+    name: { uz: "Turk tili", ru: "Турецкий язык", en: "Turkish" },
+    description: {
+      uz: "A1 dan B2 gacha: kundalik muloqot, zamonlar va turkcha iboralar",
+      ru: "От A1 до B2: повседневное общение, времена и турецкие выражения",
+      en: "A1 to B2: everyday Turkish, suffixes, tenses, and idioms"
+    },
+    units: [
+      {
+        id: "tr-u1",
+        level: "A1",
+        title: { uz: "Salomlashish va asoslar", ru: "Приветствия и основы", en: "Greetings & Basics" },
+        lessons: [
+          {
+            id: "tr-u1-l1",
+            title: { uz: "Salom va rahmat", ru: "Привет и спасибо", en: "Hello & Thank You" },
+            xpReward: 20,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Merhaba, nasılsınız?",
+                prompt: {
+                  uz: "«Merhaba, nasılsınız?» qanday ma'noni anglatadi?",
+                  ru: "Что означает «Merhaba, nasılsınız?»?",
+                  en: "What does «Merhaba, nasılsınız?» mean?"
+                },
+                options: [
+                  { uz: "Salom, yaxshimisiz?", ru: "Здравствуйте, как вы?", en: "Hello, how are you?" },
+                  { uz: "Xayr, ko'rishguncha", ru: "Пока, до встречи", en: "Bye, see you" },
+                  { uz: "Kechirasiz, tushunmadim", ru: "Извините, я не понял", en: "Sorry, I didn't understand" },
+                  { uz: "Iltimos, yordam bering", ru: "Пожалуйста, помогите", en: "Please help" }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Teşekkür ederim", right: { uz: "Rahmat", ru: "Спасибо", en: "Thank you" } },
+                  { left: "Lütfen", right: { uz: "Iltimos", ru: "Пожалуйста", en: "Please" } },
+                  { left: "Günaydın", right: { uz: "Xayrli tong", ru: "Доброе утро", en: "Good morning" } },
+                  { left: "Görüşürüz", right: { uz: "Ko'rishguncha", ru: "Увидимся", en: "See you" } }
+                ]
+              },
+              {
+                type: "builder",
+                speak: "Türkçe öğreniyorum",
+                prompt: {
+                  uz: "«Men turk tilini o'rganyapman» gapini tuzing:",
+                  ru: "Составьте фразу «Я учу турецкий»:",
+                  en: "Build «I am learning Turkish»:"
+                },
+                words: ["Ben", "Türkçe", "öğreniyorum", "sen", "gidiyorum"],
+                answer: ["Ben", "Türkçe", "öğreniyorum"]
+              },
+              {
+                type: "input",
+                speak: "Hoşça kal",
+                prompt: {
+                  uz: "«Xayrli kech» (İyi ...) iborasini turkcha yakunlang:",
+                  ru: "Закончите «Добрый вечер» по-турецки (İyi ...):",
+                  en: "Complete «Good evening» in Turkish (İyi ...):"
+                },
+                accepted: ["akşamlar", "aksamlar"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tr-u3",
+        level: "B1",
+        title: { uz: "Zamonlar va fe'l shakllari", ru: "Времена и формы глаголов", en: "Tenses & Verb Forms" },
+        lessons: [
+          {
+            id: "tr-u3-l1",
+            title: { uz: "Kelasi zamon (-ecek/-acak) va shart", ru: "Будущее время и условие", en: "Future & Conditionals" },
+            xpReward: 40,
+            exercises: [
+              {
+                type: "choice",
+                speak: "Yarın İstanbul'a gideceğim.",
+                prompt: {
+                  uz: "«Ertaga Istanbulga boraman» — to'g'ri kelasi zamon shaklini tanlang:",
+                  ru: "Выберите верную форму будущего времени для «Завтра я поеду в Стамбул»:",
+                  en: "Select the correct future tense for «Tomorrow I will go to Istanbul»:"
+                },
+                options: [
+                  { uz: "Yarın İstanbul'a gideceğim.", ru: "Yarın İstanbul'a gideceğim.", en: "Yarın İstanbul'a gideceğim." },
+                  { uz: "Yarın İstanbul'a gidiyorum.", ru: "Yarın İstanbul'a gidiyorum.", en: "Yarın İstanbul'a gidiyorum." },
+                  { uz: "Yarın İstanbul'a gittim.", ru: "Yarın İstanbul'a gittim.", en: "Yarın İstanbul'a gittim." },
+                  { uz: "Yarın İstanbul'a gitmişim.", ru: "Yarın İstanbul'a gitmişim.", en: "Yarın İstanbul'a gitmişim." }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "match",
+                pairs: [
+                  { left: "Eğer vaktim olursa", right: { uz: "Agar vaqtim bo'lsa", ru: "Если у меня будет время", en: "If I have time" } },
+                  { left: "Rağmen", right: { uz: "...ga qaramay", ru: "Несмотря на", en: "Despite" } },
+                  { left: "Çünkü", right: { uz: "Chunki", ru: "Потому что", en: "Because" } },
+                  { left: "Bunun için", right: { uz: "Shuning uchun", ru: "Поэтому", en: "For this reason" } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tr-u4",
+        level: "B2",
+        title: { uz: "Murakkab qo'shimchalar va idiomalar", ru: "Сложные аффиксы и идиомы", en: "Complex Suffixes & Idioms" },
+        lessons: [
+          {
+            id: "tr-u4-l1",
+            title: { uz: "Turkcha iboralar va maqollar", ru: "Турецкие идиомы и выражения", en: "Turkish Idioms & Nuance" },
+            xpReward: 50,
+            exercises: [
+              {
+                type: "match",
+                pairs: [
+                  { left: "Göz kulak olmak", right: { uz: "Ko'z-quloq bo'lib turmoq", ru: "Присматривать за кем-то", en: "Keep an eye on" } },
+                  { left: "Kafaya takmak", right: { uz: "Juda siqilmoq / o'ylayvermoq", ru: "Зацикливаться / переживать", en: "Obsess over / worry" } },
+                  { left: "Elinden geleni yapmak", right: { uz: "Qo'lidan kelganini qilmoq", ru: "Делать всё возможное", en: "Do one's best" } },
+                  { left: "Dört gözle beklemek", right: { uz: "Intizorlik bilan kutmoq", ru: "Ждать с нетерпением", en: "Look forward to eagerly" } }
+                ]
+              },
+              {
+                type: "choice",
+                speak: "Toplantıyı ertelemek zorunda kaldık.",
+                prompt: {
+                  uz: "«Ertelemek» fe'lining ma'nosi nima?",
+                  ru: "Что означает глагол «ertelemek»?",
+                  en: "What does «ertelemek» mean?"
+                },
+                options: [
+                  { uz: "Kechiktirmoq / keyinga qoldirmoq", ru: "Отложить / перенести", en: "Postpone" },
+                  { uz: "Tezlashtirmoq", ru: "Ускорить", en: "Accelerate" },
+                  { uz: "Tugatmoq", ru: "Завершить", en: "Finish" },
+                  { uz: "Tasdiqlamoq", ru: "Подтвердить", en: "Confirm" }
+                ],
+                answerIndex: 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 
