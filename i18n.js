@@ -1,0 +1,301 @@
+window.AZEDU = window.AZEDU || {};
+
+window.AZEDU.I18N = {
+  uz: {
+    brandTagline: "Bilim — har bir qadamda",
+    auth: {
+      welcomeTitle: "AZEDU bilan tillarni oson o'rganing",
+      welcomeSub: "Minimalist, tartibli va har kuni 10 daqiqada natija beradigan ta'lim platformasi.",
+      loginTab: "Kirish",
+      registerTab: "Ro'yxatdan o'tish",
+      nameLabel: "Ismingiz",
+      namePlaceholder: "Masalan: Azizbek",
+      emailLabel: "Email manzilingiz",
+      emailPlaceholder: "aziz@example.com",
+      passwordLabel: "Parol",
+      passwordPlaceholder: "Kamida 4 ta belgi",
+      loginBtn: "Kirish",
+      registerBtn: "Hisob yaratish",
+      errName: "Iltimos, ismingizni kiriting.",
+      errEmail: "To'g'ri email manzilini kiriting.",
+      errPassword: "Parol kamida 4 ta belgidan iborat bo'lishi kerak.",
+      errExists: "Bu email bilan hisob allaqachon mavjud. Kirish bo'limidan foydalaning.",
+      errNotFound: "Email yoki parol noto'g'ri.",
+      demoHint: "Ma'lumotlaringiz qurilmangizda xavfsiz saqlanadi."
+    },
+    nav: {
+      learn: "Darslar",
+      courses: "Kurslar",
+      badges: "Yutuqlar",
+      profile: "Profil",
+      logout: "Chiqish"
+    },
+    stats: {
+      streak: "Kunlik seriya",
+      days: "kun",
+      xp: "Jami XP",
+      hearts: "Yuraklar",
+      level: "Daraja",
+      todayDone: "Bugungi maqsad bajarildi",
+      todayTodo: "Bugun 1 ta dars bajaring"
+    },
+    dashboard: {
+      greeting: "Xush kelibsiz",
+      currentCourse: "Tanlangan kurs",
+      changeCourse: "Kursni almashtirish",
+      progressLabel: "Kurs jarayoni",
+      unitPrefix: "Bo'lim",
+      startLesson: "Boshlash",
+      reviewLesson: "Takrorlash",
+      lockedLesson: "Oldingi darsni tugating",
+      completed: "Bajarildi",
+      selectCourseTitle: "O'rganmoqchi bo'lgan tilingizni tanlang",
+      selectCourseSub: "Istalgan vaqtda boshqa tilga o'tishingiz mumkin.",
+      lessonsCount: "ta dars",
+      activeBadge: "Faol",
+      levels: {
+        A1: "Boshlang'ich · A1",
+        A2: "Elementar · A2",
+        B1: "O'rta (Intermediate) · B1",
+        B2: "Yuqori o'rta (Upper-Int) · B2"
+      },
+      advancedTeaser: "Advanced (C1) darajasi — ertaga qo'shiladi!"
+    },
+    lesson: {
+      exit: "Chiqish",
+      check: "Tekshirish",
+      continue: "Davom etish",
+      skip: "O'tkazib yuborish",
+      listen: "Tinglash",
+      typeAnswer: "Javobni yozing...",
+      tapWords: "So'zlarni tartib bilan bosing:",
+      matchInstruction: "So'zlarni to'g'ri jufti bilan moslashtiring:",
+      correctTitle: "Barakalla! To'g'ri javob.",
+      wrongTitle: "Noto'g'ri. To'g'ri javob:",
+      noHeartsTitle: "Yuraklar tugadi!",
+      noHeartsSub: "Xavotir olmang, yuraklarni tiklab yana davom etishingiz mumkin.",
+      restoreHearts: "Yuraklarni tiklash",
+      backToDashboard: "Darslarga qaytish",
+      completeTitle: "Dars muvaffaqiyatli yakunlandi!",
+      completeSub: "Siz bugungi maqsadingiz sari yana bir qadam tashladingiz.",
+      earnedXp: "Olingan XP",
+      accuracy: "Aniqlik",
+      streakUpdated: "Kunlik seriyangiz faol!",
+      perfectLesson: "Mukammal natija! Birorta xato yo'q."
+    },
+    badges: {
+      title: "Yutuqlar va nishonlar",
+      subtitle: "Darslarni bajaring va yangi yutuqlarni oching.",
+      unlocked: "Ochilgan",
+      locked: "Qulfda"
+    },
+    profile: {
+      title: "Shaxsiy profil",
+      memberSince: "A'zo bo'lgan sana",
+      completedLessons: "Tugatilgan darslar",
+      currentStreak: "Joriy seriya",
+      totalXp: "Umumiy XP",
+      interfaceLang: "Interfeys tili",
+      resetProgress: "Natijalarni tozalash",
+      resetConfirm: "Barcha dars natijalari va XP o'chirilsinmi?"
+    }
+  },
+  ru: {
+    brandTagline: "Знания — на каждом шаге",
+    auth: {
+      welcomeTitle: "Изучайте языки легко с AZEDU",
+      welcomeSub: "Минималистичная и спокойная платформа для ежедневного прогресса за 10 минут.",
+      loginTab: "Вход",
+      registerTab: "Регистрация",
+      nameLabel: "Ваше имя",
+      namePlaceholder: "Например: Азизбек",
+      emailLabel: "Электронная почта",
+      emailPlaceholder: "aziz@example.com",
+      passwordLabel: "Пароль",
+      passwordPlaceholder: "Минимум 4 символа",
+      loginBtn: "Войти",
+      registerBtn: "Создать аккаунт",
+      errName: "Пожалуйста, введите ваше имя.",
+      errEmail: "Введите корректный адрес электронной почты.",
+      errPassword: "Пароль должен содержать минимум 4 символа.",
+      errExists: "Аккаунт с этим email уже существует. Используйте вкладку «Вход».",
+      errNotFound: "Неверный email или пароль.",
+      demoHint: "Ваши данные надёжно сохраняются на вашем устройстве."
+    },
+    nav: {
+      learn: "Уроки",
+      courses: "Курсы",
+      badges: "Достижения",
+      profile: "Профиль",
+      logout: "Выйти"
+    },
+    stats: {
+      streak: "Серия дней",
+      days: "дн.",
+      xp: "Всего XP",
+      hearts: "Сердца",
+      level: "Уровень",
+      todayDone: "Цель на сегодня выполнена",
+      todayTodo: "Пройдите 1 урок сегодня"
+    },
+    dashboard: {
+      greeting: "Добро пожаловать",
+      currentCourse: "Выбранный курс",
+      changeCourse: "Сменить курс",
+      progressLabel: "Прогресс курса",
+      unitPrefix: "Раздел",
+      startLesson: "Начать",
+      reviewLesson: "Повторить",
+      lockedLesson: "Завершите предыдущий урок",
+      completed: "Пройдено",
+      selectCourseTitle: "Выберите язык для изучения",
+      selectCourseSub: "Вы можете переключиться на другой язык в любое время.",
+      lessonsCount: "уроков",
+      activeBadge: "Активный",
+      levels: {
+        A1: "Начальный · A1",
+        A2: "Базовый · A2",
+        B1: "Средний (Intermediate) · B1",
+        B2: "Выше среднего (Upper-Int) · B2"
+      },
+      advancedTeaser: "Уровень Advanced (C1) — скоро будет добавлен!"
+    },
+    lesson: {
+      exit: "Выйти",
+      check: "Проверить",
+      continue: "Продолжить",
+      skip: "Пропустить",
+      listen: "Прослушать",
+      typeAnswer: "Введите ответ...",
+      tapWords: "Нажмите слова в правильном порядке:",
+      matchInstruction: "Соедините слова с их переводом:",
+      correctTitle: "Отлично! Правильный ответ.",
+      wrongTitle: "Неверно. Правильный ответ:",
+      noHeartsTitle: "Сердца закончились!",
+      noHeartsSub: "Не волнуйтесь, вы можете восстановить сердца и продолжить.",
+      restoreHearts: "Восстановить сердца",
+      backToDashboard: "Вернуться к урокам",
+      completeTitle: "Урок успешно завершён!",
+      completeSub: "Вы сделали ещё один шаг к своей цели.",
+      earnedXp: "Получено XP",
+      accuracy: "Точность",
+      streakUpdated: "Ваша серия дней активна!",
+      perfectLesson: "Идеальный результат! Без единой ошибки."
+    },
+    badges: {
+      title: "Достижения и значки",
+      subtitle: "Проходите уроки и открывайте новые награды.",
+      unlocked: "Открыто",
+      locked: "Закрыто"
+    },
+    profile: {
+      title: "Личный профиль",
+      memberSince: "Дата регистрации",
+      completedLessons: "Пройдено уроков",
+      currentStreak: "Текущая серия",
+      totalXp: "Всего XP",
+      interfaceLang: "Язык интерфейса",
+      resetProgress: "Сбросить прогресс",
+      resetConfirm: "Удалить весь прогресс уроков и XP?"
+    }
+  },
+  en: {
+    brandTagline: "Knowledge in every step",
+    auth: {
+      welcomeTitle: "Learn languages calmly with AZEDU",
+      welcomeSub: "A minimalist, focused learning platform designed for steady daily progress.",
+      loginTab: "Sign In",
+      registerTab: "Register",
+      nameLabel: "Your name",
+      namePlaceholder: "e.g. Azizbek",
+      emailLabel: "Email address",
+      emailPlaceholder: "aziz@example.com",
+      passwordLabel: "Password",
+      passwordPlaceholder: "At least 4 characters",
+      loginBtn: "Sign In",
+      registerBtn: "Create Account",
+      errName: "Please enter your name.",
+      errEmail: "Please enter a valid email address.",
+      errPassword: "Password must be at least 4 characters.",
+      errExists: "An account with this email already exists. Please sign in.",
+      errNotFound: "Invalid email or password.",
+      demoHint: "Your progress is saved securely on your device."
+    },
+    nav: {
+      learn: "Learn",
+      courses: "Courses",
+      badges: "Badges",
+      profile: "Profile",
+      logout: "Sign Out"
+    },
+    stats: {
+      streak: "Day Streak",
+      days: "days",
+      xp: "Total XP",
+      hearts: "Hearts",
+      level: "Level",
+      todayDone: "Daily goal completed",
+      todayTodo: "Complete 1 lesson today"
+    },
+    dashboard: {
+      greeting: "Welcome back",
+      currentCourse: "Current Course",
+      changeCourse: "Switch Course",
+      progressLabel: "Course Progress",
+      unitPrefix: "Unit",
+      startLesson: "Start",
+      reviewLesson: "Review",
+      lockedLesson: "Complete previous lesson",
+      completed: "Completed",
+      selectCourseTitle: "Choose a language to learn",
+      selectCourseSub: "You can switch between languages anytime.",
+      lessonsCount: "lessons",
+      activeBadge: "Active",
+      levels: {
+        A1: "Beginner · A1",
+        A2: "Elementary · A2",
+        B1: "Intermediate · B1",
+        B2: "Upper-Intermediate · B2"
+      },
+      advancedTeaser: "Advanced (C1) level — coming next!"
+    },
+    lesson: {
+      exit: "Exit",
+      check: "Check",
+      continue: "Continue",
+      skip: "Skip",
+      listen: "Listen",
+      typeAnswer: "Type your answer...",
+      tapWords: "Tap the words in the correct order:",
+      matchInstruction: "Match each word with its translation:",
+      correctTitle: "Great job! That's correct.",
+      wrongTitle: "Not quite. Correct answer:",
+      noHeartsTitle: "Out of hearts!",
+      noHeartsSub: "No worries — restore your hearts to keep practicing.",
+      restoreHearts: "Restore Hearts",
+      backToDashboard: "Back to Lessons",
+      completeTitle: "Lesson Complete!",
+      completeSub: "You've taken another steady step toward fluency.",
+      earnedXp: "XP Earned",
+      accuracy: "Accuracy",
+      streakUpdated: "Your daily streak is active!",
+      perfectLesson: "Flawless! Not a single mistake."
+    },
+    badges: {
+      title: "Achievements & Badges",
+      subtitle: "Complete lessons consistently to unlock milestones.",
+      unlocked: "Unlocked",
+      locked: "Locked"
+    },
+    profile: {
+      title: "Your Profile",
+      memberSince: "Member since",
+      completedLessons: "Lessons completed",
+      currentStreak: "Current streak",
+      totalXp: "Total XP",
+      interfaceLang: "Interface language",
+      resetProgress: "Reset Progress",
+      resetConfirm: "Reset all lesson progress and XP?"
+    }
+  }
+};
