@@ -486,6 +486,14 @@
 
   function renderCoursesView(user) {
     const tr = t();
+    const COURSE_BG = {
+      english: "assets/bg-english.jpg",
+      german: "assets/bg-german.jpg",
+      russian: "assets/bg-russian.svg",
+      korean: "assets/bg-korean.svg",
+      french: "assets/bg-french.svg",
+      turkish: "assets/bg-turkish.svg"
+    };
     return `
       <div class="section-header">
         <h2>${escapeHtml(tr.dashboard.selectCourseTitle)}</h2>
@@ -495,17 +503,18 @@
         ${COURSES.map((c) => {
           const total = c.units.reduce((acc, u) => acc + u.lessons.length, 0);
           const isActive = user.activeCourseId === c.id;
+          const bgUrl = COURSE_BG[c.id] || "";
           return `
-            <div class="course-card ${isActive ? "active" : ""}" data-select-course="${c.id}">
+            <div class="course-card ${isActive ? "active" : ""}" data-select-course="${c.id}" style="background-image: url('${bgUrl}');">
               <div>
                 <div class="course-card-head">
                   <span class="course-flag">${c.flag}</span>
                   ${isActive ? `<span class="active-pill">${escapeHtml(tr.dashboard.activeBadge)}</span>` : ""}
                 </div>
-                <h3 style="margin-top:14px; font-size:1.15rem;">${escapeHtml(c.name[state.lang])}</h3>
-                <p style="margin-top:6px; font-size:0.9rem; color:var(--text-muted);">${escapeHtml(c.description[state.lang])}</p>
+                <h3 style="margin-top:14px; font-size:1.2rem;">${escapeHtml(c.name[state.lang])}</h3>
+                <p class="course-desc-text">${escapeHtml(c.description[state.lang])}</p>
               </div>
-              <div style="font-size:0.84rem; font-weight:600; color:var(--primary-hover);">
+              <div class="course-lessons-link">
                 ${total} ${escapeHtml(tr.dashboard.lessonsCount)} →
               </div>
             </div>
@@ -643,6 +652,10 @@
       outOfHearts: false,
       showGuide: Boolean(foundLesson.guide),
       showVocabModal: false,
+      guideMode: "flashcard",
+      cardIndex: 0,
+      cardFlipped: false,
+      learnedVocab: [],
       newlyUnlockedBadges: []
     };
     initExerciseState();
@@ -675,25 +688,86 @@
     }
   }
 
-  function renderGuideContent(guide) {
+  function renderGuideContent(guide, interactive = false) {
     const tr = t();
-    return `
-      <div class="vocab-grid">
-        ${guide.vocab
-          .map(
-            (v) => `
-            <div class="vocab-card">
-              <div>
-                <div class="vocab-term">${escapeHtml(v.term)}</div>
-                <div class="vocab-meaning">${escapeHtml(v.meaning[state.lang])}</div>
-                ${v.note ? `<div class="vocab-note">${escapeHtml(v.note[state.lang])}</div>` : ""}
+    const al = state.activeLesson;
+    const vocabList = guide.vocab || [];
+    const learnedCount = al ? al.learnedVocab.length : 0;
+
+    let bodyHtml = "";
+    if (interactive && al && al.guideMode === "flashcard" && vocabList.length > 0) {
+      const idx = Math.min(al.cardIndex, vocabList.length - 1);
+      const card = vocabList[idx];
+      const isLearned = al.learnedVocab.includes(idx);
+      bodyHtml = `
+        <div class="flashcard-stage">
+          <div class="flashcard ${al.cardFlipped ? "flipped" : ""}" id="flashcard-el">
+            <div class="flashcard-visual">${escapeHtml(card.visual || "📘")}</div>
+            <div class="flashcard-term">${escapeHtml(card.term)}</div>
+            ${
+              al.cardFlipped
+                ? `
+              <div class="flashcard-meaning">${escapeHtml(card.meaning[state.lang])}</div>
+              ${card.note ? `<div class="vocab-note" style="margin-top:6px;">${escapeHtml(card.note[state.lang])}</div>` : ""}
+            `
+                : `<div class="flashcard-hint">${escapeHtml(tr.lesson.tapToFlip)}</div>`
+            }
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="btn btn-secondary" id="card-prev-btn" ${idx === 0 ? "disabled" : ""}>← ${escapeHtml(tr.lesson.prevCard)}</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" data-speak-term="${escapeHtml(card.term)}">🔊</button>
+            <button class="btn ${isLearned ? "btn-primary" : "btn-secondary"}" id="card-learn-btn">
+              ${isLearned ? "✓ " : ""}${escapeHtml(tr.lesson.markLearned)}
+            </button>
+          </div>
+          <button class="btn btn-secondary" id="card-next-btn" ${idx >= vocabList.length - 1 ? "disabled" : ""}>${escapeHtml(tr.lesson.nextCard)} →</button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="vocab-grid">
+          ${vocabList
+            .map((v, i) => {
+              const isLearned = al && al.learnedVocab.includes(i);
+              return `
+              <div class="vocab-card ${isLearned ? "learned" : ""}">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div class="vocab-visual-badge">${escapeHtml(v.visual || "📘")}</div>
+                  <div>
+                    <div class="vocab-term">${escapeHtml(v.term)}</div>
+                    <div class="vocab-meaning">${escapeHtml(v.meaning[state.lang])}</div>
+                    ${v.note ? `<div class="vocab-note">${escapeHtml(v.note[state.lang])}</div>` : ""}
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button class="vocab-speak-mini" data-speak-term="${escapeHtml(v.term)}" title="${escapeHtml(tr.lesson.listen)}">🔊</button>
+                  ${interactive ? `<button class="vocab-speak-mini" data-toggle-vocab="${i}" title="${escapeHtml(tr.lesson.markLearned)}">${isLearned ? "✓" : "○"}</button>` : ""}
+                </div>
               </div>
-              <button class="vocab-speak-mini" data-speak-term="${escapeHtml(v.term)}" title="${escapeHtml(tr.lesson.listen)}">🔊</button>
-            </div>
-          `
-          )
-          .join("")}
-      </div>
+            `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    const toolbar = interactive && al
+      ? `
+        <div class="guide-toolbar">
+          <div class="tabs" style="margin-bottom:0; width:auto;">
+            <button class="tab-btn ${al.guideMode === "flashcard" ? "active" : ""}" data-guide-mode="flashcard">🃏 ${escapeHtml(tr.lesson.flashcardMode)}</button>
+            <button class="tab-btn ${al.guideMode === "list" ? "active" : ""}" data-guide-mode="list">📋 ${escapeHtml(tr.lesson.listMode)}</button>
+          </div>
+          <span class="level-pill">${escapeHtml(tr.lesson.vocabProgress)}: ${learnedCount} / ${vocabList.length}</span>
+        </div>
+      `
+      : "";
+
+    return `
+      ${toolbar}
+      ${bodyHtml}
       ${
         guide.tip
           ? `
@@ -726,7 +800,7 @@
                 <h2>📖 ${escapeHtml(tr.lesson.guideTitle)}</h2>
                 <p>${escapeHtml(tr.lesson.guideSub)}</p>
               </div>
-              ${renderGuideContent(al.lesson.guide)}
+              ${renderGuideContent(al.lesson.guide, true)}
               <button class="btn btn-primary btn-full" id="start-practice-btn">${escapeHtml(tr.lesson.startPractice)} →</button>
             </div>
           </div>
@@ -813,6 +887,8 @@
     const currentItem = al.queue[al.index];
     const ex = currentItem.ex;
     const progressPct = Math.round((al.index / al.queue.length) * 100);
+    const defaultVisual = ex.type === "match" ? "🔗" : ex.type === "builder" ? "🧩" : ex.type === "input" ? "✍️" : "💬";
+    const stepVisual = ex.visual || defaultVisual;
 
     let exerciseHtml = "";
     if (ex.type === "choice") {
@@ -926,6 +1002,7 @@
 
         <div class="lesson-body">
           ${currentItem.isReview ? `<div class="mistake-pill">🔁 ${escapeHtml(tr.lesson.mistakeReviewBadge)}</div>` : ""}
+          <div class="exercise-visual-banner anim-pop">${escapeHtml(stepVisual)}</div>
           ${exerciseHtml}
         </div>
 
@@ -938,7 +1015,7 @@
                 <h3 style="font-size:1.15rem;">📖 ${escapeHtml(tr.lesson.guideTitle)}</h3>
                 <button class="nav-btn" id="close-vocab-btn">✕ ${escapeHtml(tr.lesson.closeVocab)}</button>
               </div>
-              ${renderGuideContent(al.lesson.guide)}
+              ${renderGuideContent(al.lesson.guide, true)}
             </div>
           </div>
         `
@@ -1256,6 +1333,76 @@
         render();
       });
     }
+
+    document.querySelectorAll("[data-guide-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.activeLesson) {
+          state.activeLesson.guideMode = btn.getAttribute("data-guide-mode");
+          render();
+        }
+      });
+    });
+
+    const flashcardEl = document.getElementById("flashcard-el");
+    if (flashcardEl && state.activeLesson) {
+      flashcardEl.addEventListener("click", () => {
+        state.activeLesson.cardFlipped = !state.activeLesson.cardFlipped;
+        render();
+      });
+    }
+
+    const cardPrevBtn = document.getElementById("card-prev-btn");
+    if (cardPrevBtn && state.activeLesson) {
+      cardPrevBtn.addEventListener("click", () => {
+        if (state.activeLesson.cardIndex > 0) {
+          state.activeLesson.cardIndex -= 1;
+          state.activeLesson.cardFlipped = false;
+          render();
+        }
+      });
+    }
+
+    const cardNextBtn = document.getElementById("card-next-btn");
+    if (cardNextBtn && state.activeLesson) {
+      cardNextBtn.addEventListener("click", () => {
+        const len = state.activeLesson.lesson.guide.vocab.length;
+        if (state.activeLesson.cardIndex < len - 1) {
+          state.activeLesson.cardIndex += 1;
+          state.activeLesson.cardFlipped = false;
+          render();
+        }
+      });
+    }
+
+    const cardLearnBtn = document.getElementById("card-learn-btn");
+    if (cardLearnBtn && state.activeLesson) {
+      cardLearnBtn.addEventListener("click", () => {
+        const idx = state.activeLesson.cardIndex;
+        const list = state.activeLesson.learnedVocab;
+        if (list.includes(idx)) {
+          state.activeLesson.learnedVocab = list.filter((i) => i !== idx);
+        } else {
+          list.push(idx);
+          playSound("correct");
+        }
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-toggle-vocab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!state.activeLesson) return;
+        const idx = Number(btn.getAttribute("data-toggle-vocab"));
+        const list = state.activeLesson.learnedVocab;
+        if (list.includes(idx)) {
+          state.activeLesson.learnedVocab = list.filter((i) => i !== idx);
+        } else {
+          list.push(idx);
+          playSound("correct");
+        }
+        render();
+      });
+    });
 
     const speakBtn = document.getElementById("speak-btn");
     if (speakBtn && state.activeLesson) {

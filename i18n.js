@@ -96,7 +96,14 @@ window.AZEDU.I18N = {
       guestSavePrompt: "Natijangizni (XP va seriyani) saqlash uchun bepul hisob yarating!",
       guestRegisterBtn: "Hisob yaratib saqlash",
       soundOn: "Ovoz yoqilgan",
-      soundOff: "Ovoz o'chirilgan"
+      soundOff: "Ovoz o'chirilgan",
+      flashcardMode: "Kartochkalar (Flip)",
+      listMode: "Ro'yxat ko'rinishi",
+      tapToFlip: "Tarjimasini ko'rish uchun kartochkani bosing",
+      markLearned: "O'rgandim",
+      prevCard: "Oldingi",
+      nextCard: "Keyingi",
+      vocabProgress: "O'zlashtirildi"
     },
     badges: {
       title: "Yutuqlar va nishonlar",
@@ -210,7 +217,14 @@ window.AZEDU.I18N = {
       guestSavePrompt: "Создайте бесплатный аккаунт, чтобы сохранить XP и серию!",
       guestRegisterBtn: "Сохранить прогресс",
       soundOn: "Звук включён",
-      soundOff: "Звук выключен"
+      soundOff: "Звук выключен",
+      flashcardMode: "Карточки (Flip)",
+      listMode: "Список слов",
+      tapToFlip: "Нажмите на карточку, чтобы увидеть перевод",
+      markLearned: "Выучено",
+      prevCard: "Назад",
+      nextCard: "Далее",
+      vocabProgress: "Изучено"
     },
     badges: {
       title: "Достижения и значки",
@@ -324,7 +338,14 @@ window.AZEDU.I18N = {
       guestSavePrompt: "Create a free account to save your XP and streak!",
       guestRegisterBtn: "Create Account & Save",
       soundOn: "Sound On",
-      soundOff: "Sound Off"
+      soundOff: "Sound Off",
+      flashcardMode: "Flashcards (Flip)",
+      listMode: "List View",
+      tapToFlip: "Tap the card to flip and see translation",
+      markLearned: "Got it",
+      prevCard: "Prev",
+      nextCard: "Next",
+      vocabProgress: "Mastered"
     },
     badges: {
       title: "Achievements & Badges",
