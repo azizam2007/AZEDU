@@ -21,7 +21,56 @@ window.AZEDU.COURSES = [
           {
             id: "en-u1-l1",
             title: { uz: "Salom va xayr", ru: "Привет и пока", en: "Hello & Goodbye" },
-            xpReward: 20,
+            xpReward: 30,
+            guide: {
+              tip: {
+                uz: "«Good evening» (xayrli kech) — kechqurun salomlashganda aytiladi. «Good night» (xayrli tun) esa faqat xayrlashayotganda yoki uxlashdan oldin ishlatiladi!",
+                ru: "«Good evening» говорят при встрече вечером, а «Good night» — только при прощании на ночь или перед сном!",
+                en: "Use «Good evening» as a greeting after 5 PM. Use «Good night» only when saying goodbye at night or before going to sleep!"
+              },
+              vocab: [
+                {
+                  term: "Hello / Hi",
+                  meaning: { uz: "Salom (rasmiy / norasmiy)", ru: "Привет / Здравствуйте", en: "Standard / casual greeting" },
+                  note: { uz: "«Hi» do'stlar bilan ko'proq ishlatiladi", ru: "«Hi» чаще для друзей", en: "«Hi» is more casual" }
+                },
+                {
+                  term: "Good morning",
+                  meaning: { uz: "Xayrli tong", ru: "Доброе утро", en: "Morning greeting (until 12 PM)" },
+                  note: { uz: "Ertalab soat 12:00 gacha", ru: "Утром до 12:00", en: "Used before noon" }
+                },
+                {
+                  term: "Good afternoon",
+                  meaning: { uz: "Xayrli kun", ru: "Добрый день", en: "Afternoon greeting (12–5 PM)" },
+                  note: { uz: "Tushdan keyin soat 17:00 gacha", ru: "С 12:00 до 17:00", en: "Used 12 PM to 5 PM" }
+                },
+                {
+                  term: "Good evening",
+                  meaning: { uz: "Xayrli kech", ru: "Добрый вечер", en: "Evening greeting (after 5 PM)" },
+                  note: { uz: "Kechqurun salomlashganda", ru: "Приветствие вечером", en: "Greeting only" }
+                },
+                {
+                  term: "Good night",
+                  meaning: { uz: "Xayrli tun", ru: "Спокойной ночи", en: "Nighttime farewell" },
+                  note: { uz: "Xayrlashganda / uxlashdan oldin", ru: "Прощание на ночь", en: "Farewell only" }
+                },
+                {
+                  term: "How are you?",
+                  meaning: { uz: "Yaxshimisiz? / Qalaysiz?", ru: "Как дела?", en: "Asking how someone is" },
+                  note: { uz: "Javob: I'm fine, thank you", ru: "Ответ: I'm fine, thank you", en: "Reply: I'm fine, thank you" }
+                },
+                {
+                  term: "Nice to meet you",
+                  meaning: { uz: "Tanishganimdan xursandman", ru: "Приятно познакомиться", en: "Polite phrase when meeting" },
+                  note: { uz: "Javob: Nice to meet you too", ru: "Ответ: Nice to meet you too", en: "Reply: Nice to meet you too" }
+                },
+                {
+                  term: "See you soon / Goodbye",
+                  meaning: { uz: "Tez orada ko'rishguncha / Xayr", ru: "До скорого / До свидания", en: "Farewell phrases" },
+                  note: { uz: "Qisqacha: «Bye!» yoki «See you!»", ru: "Кратко: «Bye!» или «See you!»", en: "Short forms: «Bye!» / «See you!»" }
+                }
+              ]
+            },
             exercises: [
               {
                 type: "choice",
@@ -43,9 +92,45 @@ window.AZEDU.COURSES = [
                 type: "match",
                 pairs: [
                   { left: "Good morning", right: { uz: "Xayrli tong", ru: "Доброе утро", en: "Morning greeting" } },
+                  { left: "Good afternoon", right: { uz: "Xayrli kun", ru: "Добрый день", en: "Afternoon greeting" } },
+                  { left: "Good evening", right: { uz: "Xayrli kech", ru: "Добрый вечер", en: "Evening greeting" } },
+                  { left: "Good night", right: { uz: "Xayrli tun", ru: "Спокойной ночи", en: "Night farewell" } }
+                ]
+              },
+              {
+                type: "choice",
+                speak: "Good evening, welcome!",
+                prompt: {
+                  uz: "Soat 19:00 da do'stingiz bilan uchrashdingiz. Qaysi salomlashish to'g'ri?",
+                  ru: "Вы встретили друга в 19:00. Какое приветствие правильно?",
+                  en: "You meet someone at 7:00 PM. Which greeting is correct?"
+                },
+                options: [
+                  { uz: "Good evening!", ru: "Good evening!", en: "Good evening!" },
+                  { uz: "Good night!", ru: "Good night!", en: "Good night!" },
+                  { uz: "Good morning!", ru: "Good morning!", en: "Good morning!" },
+                  { uz: "See you soon!", ru: "See you soon!", en: "See you soon!" }
+                ],
+                answerIndex: 0
+              },
+              {
+                type: "builder",
+                speak: "I am fine, thank you",
+                prompt: {
+                  uz: "«Yaxshiman, rahmat» javobini tuzing:",
+                  ru: "Составьте ответ «Хорошо, спасибо»:",
+                  en: "Build the reply «I am fine, thank you»:"
+                },
+                words: ["I", "am", "fine,", "thank", "you", "hello", "bye"],
+                answer: ["I", "am", "fine,", "thank", "you"]
+              },
+              {
+                type: "match",
+                pairs: [
                   { left: "Thank you", right: { uz: "Rahmat", ru: "Спасибо", en: "Gratitude" } },
-                  { left: "Goodbye", right: { uz: "Xayr", ru: "До свидания", en: "Farewell" } },
-                  { left: "Please", right: { uz: "Iltimos", ru: "Пожалуйста", en: "Polite request" } }
+                  { left: "Please", right: { uz: "Iltimos", ru: "Пожалуйста", en: "Polite request" } },
+                  { left: "See you soon", right: { uz: "Tez orada ko'rishguncha", ru: "До скорой встречи", en: "See you soon" } },
+                  { left: "Goodbye", right: { uz: "Xayr", ru: "До свидания", en: "Farewell" } }
                 ]
               },
               {
@@ -61,10 +146,20 @@ window.AZEDU.COURSES = [
               },
               {
                 type: "input",
+                speak: "Good afternoon",
+                prompt: {
+                  uz: "Soat 14:00 da salomlashish uchun «Xayrli kun» iborasini yozing (Good ...):",
+                  ru: "Напишите «Добрый день» по-английски (Good ...):",
+                  en: "Type «Good afternoon» in English:"
+                },
+                accepted: ["good afternoon"]
+              },
+              {
+                type: "input",
                 speak: "Good night",
                 prompt: {
-                  uz: "«Xayrli tun» iborasini inglizcha yozing (Good ...):",
-                  ru: "Напишите «Спокойной ночи» по-английски (Good ...):",
+                  uz: "Uxlashdan oldin aytiladigan «Xayrli tun» iborasini yozing:",
+                  ru: "Напишите «Спокойной ночи» по-английски:",
                   en: "Type «Good night» in English:"
                 },
                 accepted: ["good night", "goodnight"]

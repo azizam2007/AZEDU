@@ -4,14 +4,97 @@
   const STORAGE_USERS = "azedu_users_v1";
   const STORAGE_SESSION = "azedu_session_v1";
   const STORAGE_LANG = "azedu_lang_v1";
+  const STORAGE_THEME = "azedu_theme_v1";
+  const STORAGE_SOUND = "azedu_sound_v1";
 
   const state = {
     lang: localStorage.getItem(STORAGE_LANG) || "uz",
+    theme: localStorage.getItem(STORAGE_THEME) || "light",
+    soundEnabled: localStorage.getItem(STORAGE_SOUND) !== "false",
     view: "learn", // learn | courses | badges | profile
     authTab: "login", // login | register
     authError: "",
-    activeLesson: null // { courseId, lesson, index, hearts, mistakes, answered, isCorrect, selectedOption, builderIndices, matchState, inputVal, finished }
+    pendingGuestReward: null, // { xp, lessonId, perfect }
+    activeLesson: null
   };
+
+  let audioCtx = null;
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(STORAGE_THEME, state.theme);
+    applyTheme();
+    render();
+  }
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    localStorage.setItem(STORAGE_SOUND, String(state.soundEnabled));
+    render();
+  }
+
+  function playSound(type) {
+    if (!state.soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const playTone = (freq, start, dur, gainVal, wave) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave || "sine";
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      };
+
+      if (type === "correct") {
+        playTone(523.25, 0, 0.14, 0.14, "sine");
+        playTone(659.25, 0.1, 0.22, 0.16, "sine");
+      } else if (type === "wrong") {
+        playTone(220, 0, 0.16, 0.14, "triangle");
+        playTone(174.61, 0.12, 0.24, 0.14, "triangle");
+      } else if (type === "complete") {
+        playTone(523.25, 0, 0.14, 0.14, "sine");
+        playTone(659.25, 0.1, 0.14, 0.14, "sine");
+        playTone(783.99, 0.2, 0.14, 0.15, "sine");
+        playTone(1046.5, 0.3, 0.36, 0.18, "sine");
+      }
+    } catch {
+      // Ignore audio errors on restricted devices
+    }
+  }
+
+  function launchConfetti() {
+    const existing = document.querySelector(".confetti-layer");
+    if (existing) existing.remove();
+    const layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    const colors = ["#0d9488", "#f59e0b", "#3b82f6", "#10b981", "#ec4899"];
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${Math.random() * 0.5}s`;
+      piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+      layer.appendChild(piece);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 2800);
+  }
 
   function t() {
     return I18N[state.lang] || I18N.uz;
@@ -113,6 +196,14 @@
     `;
   }
 
+  function renderUtilityButtons() {
+    const tr = t();
+    return `
+      <button class="icon-btn" id="theme-toggle-btn" title="Theme">${state.theme === "dark" ? "☀️" : "🌙"}</button>
+      <button class="icon-btn" id="sound-toggle-btn" title="${escapeHtml(state.soundEnabled ? tr.lesson.soundOn : tr.lesson.soundOff)}">${state.soundEnabled ? "🔊" : "🔇"}</button>
+    `;
+  }
+
   function renderAuth() {
     const tr = t();
     const isReg = state.authTab === "register";
@@ -125,11 +216,14 @@
             <div class="brand-mark" style="display:none;">AZ</div>
             <span>AZEDU</span>
           </div>
-          ${renderLangSwitch()}
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${renderUtilityButtons()}
+            ${renderLangSwitch()}
+          </div>
         </div>
 
         <div class="auth-container">
-          <div class="auth-card">
+          <div class="auth-card anim-pop">
             <div class="auth-brand-hero">
               <img src="assets/azedu-logo.jpg" alt="AZEDU logo" onerror="this.style.display='none'" />
               <div>
@@ -173,6 +267,13 @@
               </button>
             </form>
             <p class="auth-hint">${escapeHtml(tr.auth.demoHint)}</p>
+
+            <div class="guest-trial-box">
+              <button type="button" class="btn btn-secondary btn-full" id="guest-trial-btn">
+                ✨ ${escapeHtml(tr.auth.tryFreeBtn)}
+              </button>
+              <p class="guest-trial-sub">${escapeHtml(tr.auth.tryFreeSub)}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -205,11 +306,36 @@
               .join("")}
           </nav>
           <div class="topbar-right">
+            ${renderUtilityButtons()}
             ${renderLangSwitch()}
             <button class="nav-btn" id="logout-btn" title="${escapeHtml(tr.nav.logout)}">${escapeHtml(tr.nav.logout)}</button>
           </div>
         </div>
       </header>
+    `;
+  }
+
+  function renderMobileBottomNav() {
+    const tr = t();
+    const items = [
+      { id: "learn", icon: "📖", label: tr.nav.learn },
+      { id: "courses", icon: "🌍", label: tr.nav.courses },
+      { id: "badges", icon: "🏆", label: tr.nav.badges },
+      { id: "profile", icon: "👤", label: tr.nav.profile }
+    ];
+    return `
+      <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        ${items
+          .map(
+            (item) => `
+          <button class="mobile-nav-btn ${state.view === item.id ? "active" : ""}" data-nav="${item.id}">
+            <span style="font-size:1.15rem;">${item.icon}</span>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `
+          )
+          .join("")}
+      </nav>
     `;
   }
 
@@ -389,6 +515,24 @@
     `;
   }
 
+  function getBadgeProgress(badge, user) {
+    const u = { ...user, streak: getActiveStreak(user) };
+    if (badge.id === "first_step") return { cur: Math.min(u.completedLessons.length, 1), max: 1, tier: "bronze" };
+    if (badge.id === "streak_3") return { cur: Math.min(u.streak, 3), max: 3, tier: "silver" };
+    if (badge.id === "xp_50") return { cur: Math.min(u.xp || 0, 50), max: 50, tier: "bronze" };
+    if (badge.id === "perfect_score") return { cur: Math.min(u.perfectLessons || 0, 1), max: 1, tier: "silver" };
+    if (badge.id === "level_up_b1_b2") {
+      const done = u.completedLessons.some((id) => id.includes("-u3-") || id.includes("-u4-")) ? 1 : 0;
+      return { cur: done, max: 1, tier: "gold" };
+    }
+    if (badge.id === "polyglot") {
+      const langs = new Set(u.completedLessons.map((id) => id.split("-")[0]));
+      return { cur: Math.min(langs.size, 2), max: 2, tier: "silver" };
+    }
+    if (badge.id === "scholar") return { cur: Math.min(u.completedLessons.length, 5), max: 5, tier: "gold" };
+    return { cur: badge.check(u) ? 1 : 0, max: 1, tier: "bronze" };
+  }
+
   function renderBadgesView(user) {
     const tr = t();
     const userForCheck = { ...user, streak: getActiveStreak(user) };
@@ -401,13 +545,27 @@
       <div class="badges-grid">
         ${BADGES.map((b) => {
           const unlocked = b.check(userForCheck);
+          const prog = getBadgeProgress(b, user);
+          const pct = Math.round((prog.cur / prog.max) * 100);
+          const tierLabel = prog.tier === "gold" ? "🥇 Gold" : prog.tier === "silver" ? "🥈 Silver" : "🥉 Bronze";
           return `
             <div class="badge-card ${unlocked ? "unlocked" : "locked"}">
               <div class="badge-icon">${b.icon}</div>
-              <div>
-                <div class="badge-title">${escapeHtml(b.title[state.lang])}</div>
+              <div style="flex:1;">
+                <div class="badge-title">
+                  ${escapeHtml(b.title[state.lang])}
+                  <span class="tier-pill tier-${prog.tier}">${tierLabel}</span>
+                </div>
                 <div class="badge-desc">${escapeHtml(b.desc[state.lang])}</div>
-                <div class="badge-state">${escapeHtml(unlocked ? `✓ ${tr.badges.unlocked}` : `🔒 ${tr.badges.locked}`)}</div>
+                <div class="badge-progress-wrap">
+                  <div class="badge-progress-meta">
+                    <span>${unlocked ? `✓ ${escapeHtml(tr.badges.unlocked)}` : `🔒 ${escapeHtml(tr.badges.locked)}`}</span>
+                    <span>${prog.cur} / ${prog.max}</span>
+                  </div>
+                  <div class="badge-progress-bar">
+                    <div class="badge-progress-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
               </div>
             </div>
           `;
@@ -455,10 +613,13 @@
     `;
   }
 
-  function startLesson(lessonId) {
-    const user = getCurrentUser();
-    if (!user) return;
-    const course = COURSES.find((c) => c.id === user.activeCourseId) || COURSES[0];
+  function startLesson(lessonId, options = {}) {
+    const isGuest = Boolean(options.isGuest);
+    const user = isGuest ? null : getCurrentUser();
+    if (!isGuest && !user) return;
+
+    const courseId = isGuest ? (options.courseId || "english") : user.activeCourseId;
+    const course = COURSES.find((c) => c.id === courseId) || COURSES[0];
     let foundLesson = null;
     for (const u of course.units) {
       const l = u.lessons.find((item) => item.id === lessonId);
@@ -470,14 +631,19 @@
     if (!foundLesson) return;
 
     state.activeLesson = {
+      isGuest,
       courseId: course.id,
       speechLang: course.speechLang,
       lesson: foundLesson,
+      queue: foundLesson.exercises.map((ex) => ({ ex, isReview: false })),
       index: 0,
-      hearts: user.hearts > 0 ? user.hearts : 5,
+      hearts: isGuest ? 5 : (user.hearts > 0 ? user.hearts : 5),
       mistakes: 0,
       finished: false,
-      outOfHearts: false
+      outOfHearts: false,
+      showGuide: Boolean(foundLesson.guide),
+      showVocabModal: false,
+      newlyUnlockedBadges: []
     };
     initExerciseState();
     render();
@@ -486,7 +652,8 @@
   function initExerciseState() {
     const al = state.activeLesson;
     if (!al) return;
-    const ex = al.lesson.exercises[al.index];
+    const item = al.queue[al.index];
+    const ex = item ? item.ex : null;
     al.answered = false;
     al.isCorrect = false;
     al.correctDisplay = "";
@@ -508,16 +675,70 @@
     }
   }
 
+  function renderGuideContent(guide) {
+    const tr = t();
+    return `
+      <div class="vocab-grid">
+        ${guide.vocab
+          .map(
+            (v) => `
+            <div class="vocab-card">
+              <div>
+                <div class="vocab-term">${escapeHtml(v.term)}</div>
+                <div class="vocab-meaning">${escapeHtml(v.meaning[state.lang])}</div>
+                ${v.note ? `<div class="vocab-note">${escapeHtml(v.note[state.lang])}</div>` : ""}
+              </div>
+              <button class="vocab-speak-mini" data-speak-term="${escapeHtml(v.term)}" title="${escapeHtml(tr.lesson.listen)}">🔊</button>
+            </div>
+          `
+          )
+          .join("")}
+      </div>
+      ${
+        guide.tip
+          ? `
+        <div class="tip-box">
+          <div class="tip-box-label">💡 ${escapeHtml(tr.lesson.tipLabel)}</div>
+          <p>${escapeHtml(guide.tip[state.lang])}</p>
+        </div>
+      `
+          : ""
+      }
+    `;
+  }
+
   function renderLessonPlayer() {
     const tr = t();
     const al = state.activeLesson;
-    const exercises = al.lesson.exercises;
+
+    if (al.showGuide && al.lesson.guide) {
+      return `
+        <div class="lesson-screen">
+          <div class="lesson-header">
+            <button class="nav-btn" id="exit-lesson-btn">✕ ${escapeHtml(tr.lesson.exit)}</button>
+            <div style="flex:1; font-weight:700; font-size:0.98rem;">${escapeHtml(al.lesson.title[state.lang])}</div>
+            ${renderUtilityButtons()}
+            <div class="hearts-pill">❤️ ${al.hearts}</div>
+          </div>
+          <div class="lesson-body">
+            <div class="guide-wrap anim-pop">
+              <div class="guide-header">
+                <h2>📖 ${escapeHtml(tr.lesson.guideTitle)}</h2>
+                <p>${escapeHtml(tr.lesson.guideSub)}</p>
+              </div>
+              ${renderGuideContent(al.lesson.guide)}
+              <button class="btn btn-primary btn-full" id="start-practice-btn">${escapeHtml(tr.lesson.startPractice)} →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     if (al.outOfHearts) {
       return `
         <div class="lesson-screen">
           <div class="lesson-body">
-            <div class="lesson-summary">
+            <div class="lesson-summary anim-shake">
               <div class="summary-icon">💔</div>
               <h2 style="margin-bottom:8px;">${escapeHtml(tr.lesson.noHeartsTitle)}</h2>
               <p style="color:var(--text-muted); margin-bottom:24px;">${escapeHtml(tr.lesson.noHeartsSub)}</p>
@@ -532,12 +753,12 @@
     }
 
     if (al.finished) {
-      const total = exercises.length;
+      const total = al.lesson.exercises.length;
       const accuracy = Math.max(0, Math.round(((total - Math.min(al.mistakes, total)) / total) * 100));
       return `
         <div class="lesson-screen">
           <div class="lesson-body">
-            <div class="lesson-summary">
+            <div class="lesson-summary anim-pop">
               <div class="summary-icon">🎉</div>
               <h2 style="margin-bottom:8px;">${escapeHtml(tr.lesson.completeTitle)}</h2>
               <p style="color:var(--text-muted);">${escapeHtml(al.mistakes === 0 ? tr.lesson.perfectLesson : tr.lesson.completeSub)}</p>
@@ -551,18 +772,47 @@
                   <span>${escapeHtml(tr.lesson.accuracy)}</span>
                 </div>
               </div>
-              <p style="font-size:0.9rem; font-weight:600; color:var(--accent-amber); margin-bottom:20px;">
-                🔥 ${escapeHtml(tr.lesson.streakUpdated)}
-              </p>
-              <button class="btn btn-primary btn-full" id="exit-lesson-btn">${escapeHtml(tr.lesson.continue)}</button>
+              ${
+                al.newlyUnlockedBadges && al.newlyUnlockedBadges.length > 0
+                  ? `
+                <div class="unlocked-badges-box">
+                  <h4>🏆 ${escapeHtml(tr.lesson.newBadgesTitle)}</h4>
+                  <div>
+                    ${al.newlyUnlockedBadges
+                      .map((b) => `<span class="unlocked-badge-chip">${b.icon} ${escapeHtml(b.title[state.lang])}</span>`)
+                      .join("")}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              ${
+                al.isGuest
+                  ? `
+                <p style="font-size:0.9rem; font-weight:600; color:var(--primary-hover); margin-bottom:14px;">
+                  ${escapeHtml(tr.lesson.guestSavePrompt)}
+                </p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <button class="btn btn-primary btn-full" id="guest-register-btn">${escapeHtml(tr.lesson.guestRegisterBtn)}</button>
+                  <button class="btn btn-secondary btn-full" id="exit-lesson-btn">${escapeHtml(tr.lesson.exit)}</button>
+                </div>
+              `
+                  : `
+                <p style="font-size:0.9rem; font-weight:600; color:var(--accent-amber); margin-bottom:20px;">
+                  🔥 ${escapeHtml(tr.lesson.streakUpdated)}
+                </p>
+                <button class="btn btn-primary btn-full" id="exit-lesson-btn">${escapeHtml(tr.lesson.continue)}</button>
+              `
+              }
             </div>
           </div>
         </div>
       `;
     }
 
-    const ex = exercises[al.index];
-    const progressPct = Math.round((al.index / exercises.length) * 100);
+    const currentItem = al.queue[al.index];
+    const ex = currentItem.ex;
+    const progressPct = Math.round((al.index / al.queue.length) * 100);
 
     let exerciseHtml = "";
     if (ex.type === "choice") {
@@ -576,7 +826,7 @@
             .map(
               (opt, idx) => `
               <button class="option-btn ${al.selectedOption === idx ? "selected" : ""}" data-opt="${idx}" ${al.answered ? "disabled" : ""}>
-                ${escapeHtml(opt[state.lang])}
+                <span class="kbd-hint">${idx + 1}</span>${escapeHtml(opt[state.lang])}
               </button>
             `
             )
@@ -660,7 +910,7 @@
       (ex.type === "builder" && al.builderIndices.length > 0) ||
       (ex.type === "input" && al.inputVal.trim().length > 0);
 
-    const footerClass = al.answered ? (al.isCorrect ? "correct" : "wrong") : "";
+    const footerClass = al.answered ? (al.isCorrect ? "correct" : "wrong anim-shake") : "";
 
     return `
       <div class="lesson-screen">
@@ -669,10 +919,31 @@
           <div class="lesson-progress-bar">
             <div class="lesson-progress-fill" style="width:${progressPct}%"></div>
           </div>
+          ${al.lesson.guide ? `<button class="nav-btn" id="open-vocab-btn">📖 ${escapeHtml(tr.lesson.vocabBtn)}</button>` : ""}
+          ${renderUtilityButtons()}
           <div class="hearts-pill">❤️ ${al.hearts}</div>
         </div>
 
-        <div class="lesson-body">${exerciseHtml}</div>
+        <div class="lesson-body">
+          ${currentItem.isReview ? `<div class="mistake-pill">🔁 ${escapeHtml(tr.lesson.mistakeReviewBadge)}</div>` : ""}
+          ${exerciseHtml}
+        </div>
+
+        ${
+          al.showVocabModal && al.lesson.guide
+            ? `
+          <div class="vocab-modal-backdrop" id="vocab-modal-backdrop">
+            <div class="vocab-modal anim-pop">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="font-size:1.15rem;">📖 ${escapeHtml(tr.lesson.guideTitle)}</h3>
+                <button class="nav-btn" id="close-vocab-btn">✕ ${escapeHtml(tr.lesson.closeVocab)}</button>
+              </div>
+              ${renderGuideContent(al.lesson.guide)}
+            </div>
+          </div>
+        `
+            : ""
+        }
 
         <div class="lesson-footer ${footerClass}">
           <div class="lesson-footer-inner">
@@ -707,7 +978,8 @@
   function checkCurrentExercise() {
     const al = state.activeLesson;
     if (!al || al.answered) return;
-    const ex = al.lesson.exercises[al.index];
+    const item = al.queue[al.index];
+    const ex = item.ex;
     let correct = false;
     let display = "";
 
@@ -728,14 +1000,22 @@
     al.isCorrect = correct;
     al.correctDisplay = display;
 
-    if (!correct) {
+    if (correct) {
+      playSound("correct");
+    } else {
+      playSound("wrong");
       al.mistakes += 1;
       al.hearts = Math.max(0, al.hearts - 1);
-      updateCurrentUser((u) => {
-        u.hearts = al.hearts;
-      });
+      if (!al.isGuest) {
+        updateCurrentUser((u) => {
+          u.hearts = al.hearts;
+        });
+      }
       if (al.hearts === 0) {
         al.outOfHearts = true;
+      } else {
+        // Queue missed exercise for Mistake Review at the end of the lesson
+        al.queue.push({ ex, isReview: true });
       }
     }
     render();
@@ -744,18 +1024,33 @@
   function advanceExercise() {
     const al = state.activeLesson;
     if (!al) return;
-    if (al.index + 1 < al.lesson.exercises.length) {
+    if (al.index + 1 < al.queue.length) {
       al.index += 1;
       initExerciseState();
       render();
     } else {
       al.finished = true;
       completeLessonRecord(al);
+      playSound("complete");
+      launchConfetti();
       render();
     }
   }
 
   function completeLessonRecord(al) {
+    if (al.isGuest) {
+      state.pendingGuestReward = {
+        xp: al.lesson.xpReward,
+        lessonId: al.lesson.id,
+        perfect: al.mistakes === 0
+      };
+      return;
+    }
+
+    const beforeUser = getCurrentUser();
+    const beforeCheck = beforeUser ? { ...beforeUser, streak: getActiveStreak(beforeUser) } : null;
+    const beforeUnlocked = beforeCheck ? new Set(BADGES.filter((b) => b.check(beforeCheck)).map((b) => b.id)) : new Set();
+
     const today = todayStr();
     const yest = yesterdayStr();
     updateCurrentUser((u) => {
@@ -776,12 +1071,24 @@
       }
       u.hearts = Math.max(u.hearts || 0, 5);
     });
+
+    const afterUser = getCurrentUser();
+    const afterCheck = afterUser ? { ...afterUser, streak: getActiveStreak(afterUser) } : null;
+    if (afterCheck) {
+      al.newlyUnlockedBadges = BADGES.filter((b) => b.check(afterCheck) && !beforeUnlocked.has(b.id));
+    }
   }
 
   function bindEvents() {
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
     });
+
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+    const soundBtn = document.getElementById("sound-toggle-btn");
+    if (soundBtn) soundBtn.addEventListener("click", toggleSound);
 
     document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -790,6 +1097,23 @@
         render();
       });
     });
+
+    const guestTrialBtn = document.getElementById("guest-trial-btn");
+    if (guestTrialBtn) {
+      guestTrialBtn.addEventListener("click", () => {
+        startLesson("en-u1-l1", { isGuest: true, courseId: "english" });
+      });
+    }
+
+    const guestRegisterBtn = document.getElementById("guest-register-btn");
+    if (guestRegisterBtn) {
+      guestRegisterBtn.addEventListener("click", () => {
+        state.activeLesson = null;
+        state.authTab = "register";
+        state.authError = "";
+        render();
+      });
+    }
 
     const authForm = document.getElementById("auth-form");
     if (authForm) {
@@ -823,19 +1147,21 @@
             render();
             return;
           }
+          const reward = state.pendingGuestReward;
           users[email] = {
             name,
             email,
             password,
             createdAt: todayStr(),
             activeCourseId: "english",
-            xp: 0,
-            streak: 0,
-            lastActiveDate: null,
+            xp: reward ? reward.xp : 0,
+            streak: reward ? 1 : 0,
+            lastActiveDate: reward ? todayStr() : null,
             hearts: 5,
-            completedLessons: [],
-            perfectLessons: 0
+            completedLessons: reward ? [reward.lessonId] : [],
+            perfectLessons: reward && reward.perfect ? 1 : 0
           };
+          state.pendingGuestReward = null;
           saveUsers(users);
           localStorage.setItem(STORAGE_SESSION, email);
           state.authError = "";
@@ -906,7 +1232,6 @@
       });
     }
 
-    // Lesson player bindings
     const exitLessonBtn = document.getElementById("exit-lesson-btn");
     if (exitLessonBtn) {
       exitLessonBtn.addEventListener("click", () => {
@@ -918,9 +1243,11 @@
     const restoreBtn = document.getElementById("restore-hearts-btn");
     if (restoreBtn) {
       restoreBtn.addEventListener("click", () => {
-        updateCurrentUser((u) => {
-          u.hearts = 5;
-        });
+        if (state.activeLesson && !state.activeLesson.isGuest) {
+          updateCurrentUser((u) => {
+            u.hearts = 5;
+          });
+        }
         if (state.activeLesson) {
           state.activeLesson.hearts = 5;
           state.activeLesson.outOfHearts = false;
@@ -932,8 +1259,40 @@
 
     const speakBtn = document.getElementById("speak-btn");
     if (speakBtn && state.activeLesson) {
-      const ex = state.activeLesson.lesson.exercises[state.activeLesson.index];
+      const ex = state.activeLesson.queue[state.activeLesson.index].ex;
       speakBtn.addEventListener("click", () => speakText(ex.speak, state.activeLesson.speechLang));
+    }
+
+    document.querySelectorAll("[data-speak-term]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.activeLesson) {
+          speakText(btn.getAttribute("data-speak-term"), state.activeLesson.speechLang);
+        }
+      });
+    });
+
+    const startPracticeBtn = document.getElementById("start-practice-btn");
+    if (startPracticeBtn && state.activeLesson) {
+      startPracticeBtn.addEventListener("click", () => {
+        state.activeLesson.showGuide = false;
+        render();
+      });
+    }
+
+    const openVocabBtn = document.getElementById("open-vocab-btn");
+    if (openVocabBtn && state.activeLesson) {
+      openVocabBtn.addEventListener("click", () => {
+        state.activeLesson.showVocabModal = true;
+        render();
+      });
+    }
+
+    const closeVocabBtn = document.getElementById("close-vocab-btn");
+    if (closeVocabBtn && state.activeLesson) {
+      closeVocabBtn.addEventListener("click", () => {
+        state.activeLesson.showVocabModal = false;
+        render();
+      });
     }
 
     document.querySelectorAll("[data-opt]").forEach((btn) => {
@@ -973,6 +1332,7 @@
       });
       lessonInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && state.activeLesson.inputVal.trim().length > 0 && !state.activeLesson.answered) {
+          e.preventDefault();
           checkCurrentExercise();
         }
       });
@@ -1013,8 +1373,9 @@
         ms.matchedIds.push(ms.selectedLeft);
         ms.selectedLeft = null;
         ms.selectedRight = null;
+        playSound("correct");
 
-        const totalPairs = al.lesson.exercises[al.index].pairs.length;
+        const totalPairs = al.queue[al.index].ex.pairs.length;
         if (ms.matchedIds.length === totalPairs) {
           al.answered = true;
           al.isCorrect = true;
@@ -1022,11 +1383,14 @@
         render();
       } else {
         ms.wrongFlash = true;
+        playSound("wrong");
         al.mistakes += 1;
         al.hearts = Math.max(0, al.hearts - 1);
-        updateCurrentUser((u) => {
-          u.hearts = al.hearts;
-        });
+        if (!al.isGuest) {
+          updateCurrentUser((u) => {
+            u.hearts = al.hearts;
+          });
+        }
         render();
         setTimeout(() => {
           if (!state.activeLesson) return;
@@ -1045,18 +1409,46 @@
     }
   }
 
+  document.addEventListener("keydown", (e) => {
+    const al = state.activeLesson;
+    if (!al || al.showGuide || al.showVocabModal || al.finished || al.outOfHearts) return;
+    const item = al.queue[al.index];
+    if (!item) return;
+    const ex = item.ex;
+
+    if (ex.type === "choice" && !al.answered && ["1", "2", "3", "4"].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      if (idx < ex.options.length) {
+        al.selectedOption = idx;
+        render();
+      }
+    } else if (e.key === "Enter") {
+      if (al.answered) {
+        e.preventDefault();
+        advanceExercise();
+      } else if (ex.type === "choice" && al.selectedOption !== null) {
+        e.preventDefault();
+        checkCurrentExercise();
+      } else if (ex.type === "builder" && al.builderIndices.length > 0) {
+        e.preventDefault();
+        checkCurrentExercise();
+      }
+    }
+  });
+
   function render() {
+    applyTheme();
     const root = document.getElementById("app");
     const user = getCurrentUser();
 
-    if (!user) {
-      root.innerHTML = renderAuth();
+    if (state.activeLesson) {
+      root.innerHTML = renderLessonPlayer();
       bindEvents();
       return;
     }
 
-    if (state.activeLesson) {
-      root.innerHTML = renderLessonPlayer();
+    if (!user) {
+      root.innerHTML = renderAuth();
       bindEvents();
       return;
     }
@@ -1070,6 +1462,7 @@
     root.innerHTML = `
       ${renderTopbar(user)}
       <main class="main-container">${content}</main>
+      ${renderMobileBottomNav()}
     `;
     bindEvents();
   }

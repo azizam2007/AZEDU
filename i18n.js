@@ -21,7 +21,9 @@ window.AZEDU.I18N = {
       errPassword: "Parol kamida 4 ta belgidan iborat bo'lishi kerak.",
       errExists: "Bu email bilan hisob allaqachon mavjud. Kirish bo'limidan foydalaning.",
       errNotFound: "Email yoki parol noto'g'ri.",
-      demoHint: "Ma'lumotlaringiz qurilmangizda xavfsiz saqlanadi."
+      demoHint: "Ma'lumotlaringiz qurilmangizda xavfsiz saqlanadi.",
+      tryFreeBtn: "Ro'yxatdan o'tmasdan 1-darsni sinab ko'rish",
+      tryFreeSub: "Mehmon sifatida hoziroq boshlang — keyin natijani saqlash uchun hisob ochasiz."
     },
     nav: {
       learn: "Darslar",
@@ -81,7 +83,20 @@ window.AZEDU.I18N = {
       earnedXp: "Olingan XP",
       accuracy: "Aniqlik",
       streakUpdated: "Kunlik seriyangiz faol!",
-      perfectLesson: "Mukammal natija! Birorta xato yo'q."
+      perfectLesson: "Mukammal natija! Birorta xato yo'q.",
+      guideTitle: "Dars lug'ati va qoidalar",
+      guideSub: "Mashqlardan oldin yangi so'zlar va qoidalarni ko'rib chiqing.",
+      tipLabel: "Muhim eslatma",
+      startPractice: "Mashqlarni boshlash",
+      vocabBtn: "Lug'at",
+      closeVocab: "Yopish",
+      mistakeReviewBadge: "Xatolarni tuzatish",
+      mistakeReviewNotice: "Keling, xato qilingan savollarni qayta ko'rib chiqamiz!",
+      newBadgesTitle: "Yangi yutuq ochildi!",
+      guestSavePrompt: "Natijangizni (XP va seriyani) saqlash uchun bepul hisob yarating!",
+      guestRegisterBtn: "Hisob yaratib saqlash",
+      soundOn: "Ovoz yoqilgan",
+      soundOff: "Ovoz o'chirilgan"
     },
     badges: {
       title: "Yutuqlar va nishonlar",
@@ -120,7 +135,9 @@ window.AZEDU.I18N = {
       errPassword: "Пароль должен содержать минимум 4 символа.",
       errExists: "Аккаунт с этим email уже существует. Используйте вкладку «Вход».",
       errNotFound: "Неверный email или пароль.",
-      demoHint: "Ваши данные надёжно сохраняются на вашем устройстве."
+      demoHint: "Ваши данные надёжно сохраняются на вашем устройстве.",
+      tryFreeBtn: "Попробовать 1-й урок без регистрации",
+      tryFreeSub: "Начните прямо сейчас как гость — позже сможете сохранить прогресс."
     },
     nav: {
       learn: "Уроки",
@@ -180,7 +197,20 @@ window.AZEDU.I18N = {
       earnedXp: "Получено XP",
       accuracy: "Точность",
       streakUpdated: "Ваша серия дней активна!",
-      perfectLesson: "Идеальный результат! Без единой ошибки."
+      perfectLesson: "Идеальный результат! Без единой ошибки.",
+      guideTitle: "Словарь и правила урока",
+      guideSub: "Изучите новые слова и советы перед практикой.",
+      tipLabel: "Важный совет",
+      startPractice: "Начать практику",
+      vocabBtn: "Словарь",
+      closeVocab: "Закрыть",
+      mistakeReviewBadge: "Работа над ошибками",
+      mistakeReviewNotice: "Давайте закрепим вопросы, где были ошибки!",
+      newBadgesTitle: "Новое достижение открыто!",
+      guestSavePrompt: "Создайте бесплатный аккаунт, чтобы сохранить XP и серию!",
+      guestRegisterBtn: "Сохранить прогресс",
+      soundOn: "Звук включён",
+      soundOff: "Звук выключен"
     },
     badges: {
       title: "Достижения и значки",
@@ -219,7 +249,9 @@ window.AZEDU.I18N = {
       errPassword: "Password must be at least 4 characters.",
       errExists: "An account with this email already exists. Please sign in.",
       errNotFound: "Invalid email or password.",
-      demoHint: "Your progress is saved securely on your device."
+      demoHint: "Your progress is saved securely on your device.",
+      tryFreeBtn: "Try 1st Lesson Without Registering",
+      tryFreeSub: "Experience a full lesson right away — create an account later to save XP."
     },
     nav: {
       learn: "Learn",
@@ -279,7 +311,20 @@ window.AZEDU.I18N = {
       earnedXp: "XP Earned",
       accuracy: "Accuracy",
       streakUpdated: "Your daily streak is active!",
-      perfectLesson: "Flawless! Not a single mistake."
+      perfectLesson: "Flawless! Not a single mistake.",
+      guideTitle: "Lesson Vocabulary & Tips",
+      guideSub: "Review these key phrases and notes before starting the exercises.",
+      tipLabel: "Key Tip",
+      startPractice: "Start Practice",
+      vocabBtn: "Vocab",
+      closeVocab: "Close",
+      mistakeReviewBadge: "Mistake Review",
+      mistakeReviewNotice: "Let's review the questions you missed!",
+      newBadgesTitle: "New Badge Unlocked!",
+      guestSavePrompt: "Create a free account to save your XP and streak!",
+      guestRegisterBtn: "Create Account & Save",
+      soundOn: "Sound On",
+      soundOff: "Sound Off"
     },
     badges: {
       title: "Achievements & Badges",
