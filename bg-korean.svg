@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="skyKo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#skyKo)"/>
+  <circle cx="640" cy="120" r="46" fill="#fbcfe8" opacity="0.5"/>
+  <!-- Mountain & Namsan Tower -->
+  <path d="M0,330 Q220,240 460,310 T800,290 L800,450 L0,450 Z" fill="#1e1b4b"/>
+  <g fill="#0f172a">
+    <rect x="588" y="130" width="12" height="180"/>
+    <rect x="572" y="165" width="44" height="18" rx="4"/>
+    <polygon points="594,85 591,130 597,130"/>
+  </g>
+  <!-- Gyeongbokgung Palace Roof -->
+  <g fill="#0f172a">
+    <path d="M160,290 Q280,255 400,265 Q520,255 640,290 L610,315 L190,315 Z"/>
+    <path d="M210,255 Q280,232 400,238 Q520,232 590,255 L565,272 L235,272 Z"/>
+    <rect x="220" y="315" width="360" height="135"/>
+  </g>
+</svg>

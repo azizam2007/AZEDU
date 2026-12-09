@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="skyRu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="55%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#skyRu)"/>
+  <circle cx="620" cy="140" r="52" fill="#fde68a" opacity="0.55"/>
+  <!-- St. Basil's Cathedral Silhouette -->
+  <g fill="#0f172a" opacity="0.92">
+    <rect x="240" y="290" width="320" height="160"/>
+    <!-- Central Spire -->
+    <polygon points="400,75 375,180 425,180"/>
+    <rect x="380" y="180" width="40" height="110"/>
+    <!-- Onion Domes -->
+    <path d="M315,210 C315,175 340,165 340,145 C340,165 365,175 365,210 Z"/>
+    <rect x="322" y="210" width="36" height="80"/>
+    <path d="M435,210 C435,175 460,165 460,145 C460,165 485,175 485,210 Z"/>
+    <rect x="442" y="210" width="36" height="80"/>
+    <path d="M255,240 C255,212 276,204 276,188 C276,204 297,212 297,240 Z"/>
+    <rect x="260" y="240" width="32" height="50"/>
+    <path d="M503,240 C503,212 524,204 524,188 C524,204 545,212 545,240 Z"/>
+    <rect x="508" y="240" width="32" height="50"/>
+    <!-- Kremlin Wall -->
+    <rect x="0" y="340" width="800" height="110"/>
+  </g>
+</svg>
